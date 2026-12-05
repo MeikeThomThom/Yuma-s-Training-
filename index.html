@@ -1,0 +1,1175 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="theme-color" content="#132a1c" />
+  <title>Yuma Training – Groenendael</title>
+  <style>
+    :root {
+      --bg: #f3f6f4;
+      --card: #ffffff;
+      --text: #16221b;
+      --muted: #5a6b60;
+      --border: #dce3de;
+      --forest-dark: #132a1c;
+      --forest: #1f422d;
+      --forest-mid: #2d5a3f;
+      --forest-soft: #e7efe9;
+      --gold-muted: #7c6234;
+      --gold-soft: #f5f0e6;
+      --radius: 16px;
+      --shadow: 0 2px 10px rgba(19, 42, 28, 0.06);
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding-bottom: 44px;
+      line-height: 1.45;
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--forest-dark) 0%, var(--forest) 100%);
+      color: #f4f7f5;
+      padding: 15px 16px 17px;
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      box-shadow: 0 4px 16px rgba(19, 42, 28, 0.18);
+    }
+    .header-inner {
+      max-width: 880px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .avatar {
+      width: 44px; height: 44px; border-radius: 13px;
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.22);
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+      padding: 4px;
+    }
+    .brand h1 { margin: 0; font-size: 1.12rem; font-weight: 800; letter-spacing: -0.01em; color: #fff; }
+    .brand p { margin: 2px 0 0; font-size: 0.75rem; color: #c3d4c9; }
+    .header-actions { display: flex; gap: 6px; align-items: center; }
+
+    .container { max-width: 880px; margin: 0 auto; padding: 16px; }
+
+    .nav-bar {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 16px;
+      background: #e4ebe6;
+      padding: 4px;
+      border-radius: 14px;
+    }
+    .nav-bar button {
+      flex: 1; border: none; background: transparent; padding: 10px 8px;
+      border-radius: 10px; font-weight: 700; font-size: 0.83rem;
+      color: var(--muted); cursor: pointer;
+      transition: all 0.15s;
+    }
+    .nav-bar button.active {
+      background: #fff; color: var(--forest-dark);
+      box-shadow: 0 1px 4px rgba(19, 42, 28, 0.08);
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+      margin-bottom: 14px;
+    }
+
+    .blocks-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    @media (min-width: 620px) {
+      .blocks-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    .block-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+      cursor: pointer;
+      transition: transform 0.12s ease, border-color 0.15s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .block-card:hover {
+      border-color: var(--forest-mid);
+      transform: translateY(-1px);
+    }
+    .block-icon {
+      width: 38px; height: 38px; border-radius: 11px;
+      background: var(--forest-soft);
+      color: var(--forest);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.15rem;
+      flex-shrink: 0;
+    }
+    .block-pct { font-size: 1.15rem; font-weight: 800; color: var(--forest); }
+
+    .progress-wrap {
+      width: 100%; height: 8px; background: #e6ece8; border-radius: 999px; overflow: hidden; margin: 8px 0 4px;
+    }
+    .progress-fill {
+      height: 100%; background: var(--forest-mid); border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+
+    .sub-group-title {
+      font-size: 0.85rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--forest);
+      margin: 16px 0 8px;
+      padding-bottom: 4px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .skill-row {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 13px 14px;
+      margin-bottom: 10px;
+      background: #fff;
+    }
+    .compare-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+    .pill-self {
+      background: var(--forest-soft);
+      color: var(--forest-dark);
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+    }
+    .pill-avg {
+      background: var(--gold-soft);
+      color: var(--gold-muted);
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+    }
+
+    .scale-grid {
+      display: grid;
+      grid-template-columns: repeat(10, 1fr);
+      gap: 4px;
+      margin-top: 9px;
+    }
+    .scale-btn {
+      border: 1px solid var(--border);
+      background: #f8faf8;
+      color: var(--muted);
+      border-radius: 8px;
+      padding: 7px 0;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.12s;
+    }
+    .scale-btn:hover { border-color: var(--forest-mid); color: var(--forest-dark); }
+    .scale-btn.filled { background: var(--forest-soft); border-color: #b7cfc0; color: var(--forest-dark); }
+    .scale-btn.current {
+      background: var(--forest);
+      border-color: var(--forest);
+      color: #fff;
+      box-shadow: 0 2px 6px rgba(31, 66, 45, 0.28);
+    }
+
+    .day-section {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 12px;
+      background: #fbfcfb;
+    }
+    .day-section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+    }
+    .chip-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: 8px;
+    }
+    .chip-toggle {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      user-select: none;
+      transition: all 0.12s;
+    }
+    .chip-toggle.selected {
+      background: var(--forest);
+      color: #fff;
+      border-color: var(--forest);
+    }
+
+    .mini-scale {
+      display: grid;
+      grid-template-columns: repeat(10, 1fr);
+      gap: 3px;
+      margin-top: 6px;
+    }
+    .mini-scale button {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--muted);
+      border-radius: 6px;
+      padding: 5px 0;
+      font-size: 0.74rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .mini-scale button.active {
+      background: var(--forest);
+      color: #fff;
+      border-color: var(--forest);
+    }
+
+    .practiced-item {
+      border: 1px solid var(--border);
+      background: #fff;
+      border-radius: 11px;
+      padding: 9px 11px;
+      margin-bottom: 7px;
+    }
+    .practiced-item.checked {
+      border-color: var(--forest-mid);
+      background: var(--forest-soft);
+    }
+
+    .block-switcher {
+      display: flex; gap: 6px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 12px;
+    }
+    .block-pill {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--muted);
+      border-radius: 999px;
+      padding: 7px 13px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+    .block-pill.active {
+      background: var(--forest);
+      color: #fff;
+      border-color: var(--forest);
+    }
+
+    h2 { margin: 0 0 6px; font-size: 1.04rem; font-weight: 800; color: var(--forest-dark); }
+    h3 { margin: 0; font-size: 0.94rem; font-weight: 700; color: var(--text); }
+    .muted { color: var(--muted); font-size: 0.82rem; }
+    .badge {
+      display: inline-flex; align-items: center; gap: 4px;
+      padding: 3px 9px; border-radius: 999px;
+      font-size: 0.72rem; font-weight: 700;
+      background: var(--forest-soft); color: var(--forest);
+    }
+
+    .btn {
+      border: none; border-radius: 10px; padding: 10px 15px;
+      font-weight: 700; font-size: 0.84rem; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    }
+    .btn-forest { background: var(--forest); color: #fff; }
+    .btn-outline { background: #fff; border: 1px solid var(--border); color: var(--text); }
+    .btn-sm { padding: 6px 10px; font-size: 0.77rem; border-radius: 8px; }
+
+    input[type="text"], input[type="date"], input[type="number"], textarea, select {
+      width: 100%; padding: 9px 11px; border: 1px solid var(--border);
+      border-radius: 10px; font-family: inherit; font-size: 0.88rem;
+      background: #fff; color: var(--text);
+    }
+    textarea { resize: vertical; min-height: 70px; }
+    pre {
+      background: #132a1c; color: #e7efe9; padding: 12px; border-radius: 12px;
+      font-size: 0.75rem; overflow-x: auto; line-height: 1.4;
+    }
+
+    .grid-form-2 {
+      display: grid; grid-template-columns: 1fr; gap: 10px; margin-top: 8px;
+    }
+    @media (min-width: 560px) {
+      .grid-form-2 { grid-template-columns: 1fr 1fr; }
+    }
+
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(19, 42, 28, 0.55);
+      backdrop-filter: blur(3px); z-index: 60;
+      display: none; align-items: flex-end; justify-content: center;
+    }
+    @media (min-width: 600px) {
+      .modal-backdrop { align-items: center; padding: 16px; }
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-sheet {
+      background: #fff; width: 100%; max-width: 560px;
+      border-radius: 20px 20px 0 0; padding: 20px;
+      max-height: 90vh; overflow-y: auto;
+    }
+    @media (min-width: 600px) { .modal-sheet { border-radius: 20px; } }
+
+    .toast {
+      position: fixed; top: 76px; left: 50%; transform: translateX(-50%);
+      background: var(--forest-dark); color: #fff; padding: 9px 16px;
+      border-radius: 999px; font-size: 0.82rem; font-weight: 700;
+      z-index: 80; box-shadow: 0 6px 18px rgba(0,0,0,0.22);
+      display: none; max-width: 90%; text-align: center;
+    }
+    .toast.show { display: block; }
+
+    .hidden { display: none !important; }
+    .flex-between { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .tag-row { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 6px; }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="brand">
+      <div class="avatar" title="Yuma – Groenendael">
+        <svg viewBox="0 0 64 64" width="32" height="32" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M21 25L18 9L28 19C30.5 18.4 33.5 18.4 36 19L46 9L43 25C46 28.5 47.5 33 47 38C49.5 41.5 50.5 46.5 48.5 52C44 55 38.5 56.5 32 56.5C25.5 56.5 20 55 15.5 52C13.5 46.5 14.5 41.5 17 38C16.5 33 18 28.5 21 25Z" fill="#111814" stroke="#d8e3dc" stroke-width="2" stroke-linejoin="round"/>
+          <path d="M21.5 21.5L20 13.5L25.5 19.5" fill="#2d4236"/>
+          <path d="M42.5 21.5L44 13.5L38.5 19.5" fill="#2d4236"/>
+          <path d="M18 41C21 44 24 46 26 49M46 41C43 44 40 46 38 49M28 48L32 53L36 48" stroke="#6f8c7a" stroke-width="1.6" stroke-linecap="round"/>
+          <circle cx="26.5" cy="29.5" r="1.8" fill="#e6efe9"/>
+          <circle cx="37.5" cy="29.5" r="1.8" fill="#e6efe9"/>
+          <path d="M27.5 35.5C27.5 33.5 36.5 33.5 36.5 35.5L35 41.5C33.5 43 30.5 43 29 41.5L27.5 35.5Z" fill="#1e2b23"/>
+          <ellipse cx="32" cy="36.2" rx="2.6" ry="1.8" fill="#090d0b"/>
+        </svg>
+      </div>
+      <div>
+        <h1>Yuma Training</h1>
+        <p>Groenendael (und Guschi) • BH, Obedience & IGP</p>
+      </div>
+    </div>
+    <div class="header-actions">
+      <button class="btn btn-sm" style="background:rgba(255,255,255,0.16); color:#fff; border:1px solid rgba(255,255,255,0.25);" onclick="openCloudModal()">
+        ☁️ Cloud & Backup
+      </button>
+      <button class="btn btn-sm" style="background:rgba(255,255,255,0.16); color:#fff; border:1px solid rgba(255,255,255,0.25);" onclick="switchView('today')">
+        📅 Tag abhaken
+      </button>
+    </div>
+  </div>
+</header>
+
+<div id="toast" class="toast"></div>
+
+<div class="container">
+  <nav class="nav-bar">
+    <button class="active" data-view="overview" onclick="switchView('overview')">🌿 Übersicht (4 Blöcke)</button>
+    <button data-view="today" onclick="switchView('today')">📅 Tages-Check & Spaziergang</button>
+    <button data-view="detail" onclick="switchView('detail')">📊 Bereiche & 1–10</button>
+  </nav>
+
+  <!-- ANSICHT 1: ÜBERSICHT -->
+  <section id="view-overview">
+    <div class="card" style="padding:12px 16px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+      <div>
+        <span class="muted">🎂 Geburtstag Yuma (26.12.):</span>
+        <strong id="bday-countdown" style="color:var(--forest-dark); margin-left:4px;">-- Tage</strong>
+      </div>
+      <div style="display:flex; align-items:center; gap:6px;">
+        <span class="muted">🏅 BH-Ziel:</span>
+        <input type="date" id="bh-date-input" style="width:auto; padding:3px 7px; font-size:0.78rem;" onchange="updateBhDate(this.value)" />
+        <strong id="bh-countdown" style="color:var(--forest);">-- Tage</strong>
+      </div>
+    </div>
+
+    <div class="blocks-grid" id="four-blocks-grid"></div>
+
+    <div class="card">
+      <div class="flex-between" style="margin-bottom:8px;">
+        <h2>🗓️ Letzte gepflegte Tage</h2>
+        <button class="btn btn-sm btn-outline" onclick="switchView('today')">Tag eintragen / ansehen</button>
+      </div>
+      <div id="recent-days-list"></div>
+    </div>
+  </section>
+
+  <!-- ANSICHT 2: TAGES-CHECK & SPAZIERGANG -->
+  <section id="view-today" class="hidden">
+    <div class="card">
+      <div class="flex-between" style="margin-bottom:10px; flex-wrap:wrap;">
+        <div>
+          <h2>📅 Tagesprotokoll für Yuma (& Guschi)</h2>
+          <span class="muted">Wähle ein Datum und hake alles für diesen Tag ab</span>
+        </div>
+        <div style="display:flex; align-items:center; gap:6px;">
+          <input type="date" id="log-date-picker" style="width:auto;" onchange="loadDayIntoForm(this.value)" />
+        </div>
+      </div>
+
+      <!-- 1. SPAZIERGANG -->
+      <div class="day-section">
+        <div class="day-section-header" onclick="toggleDaySection('walk')">
+          <div style="display:flex; align-items:center; gap:8px;">
+            <input type="checkbox" id="chk-walk" style="width:18px; height:18px; accent-color:var(--forest);" onclick="event.stopPropagation(); toggleSectionBody('walk', this.checked)" />
+            <h3>🐕 Spaziergang gemacht</h3>
+          </div>
+          <span class="muted">anklicken zum Ausklappen</span>
+        </div>
+
+        <div id="body-walk" class="hidden" style="margin-top:12px; padding-top:12px; border-top:1px solid var(--border);">
+          <div class="grid-form-2">
+            <div>
+              <label class="muted">Dauer des Spaziergangs (Minuten)</label>
+              <input type="number" id="walk-duration" placeholder="z.B. 45" min="5" max="300" />
+            </div>
+            <div>
+              <label class="muted">Wechsel Geschirr ↔ Halsband (1–10)</label>
+              <div class="mini-scale" id="scale-walk-gear"></div>
+            </div>
+          </div>
+
+          <div class="grid-form-2" style="margin-top:10px;">
+            <div>
+              <label class="muted">Wie war der Spaziergang insgesamt? (1–10)</label>
+              <div class="mini-scale" id="scale-walk-overall"></div>
+            </div>
+            <div>
+              <label class="muted">Wie gut hat Yuma gehört? (1–10)</label>
+              <div class="mini-scale" id="scale-walk-obedience"></div>
+            </div>
+          </div>
+
+          <div style="margin-top:12px;">
+            <label class="muted">Was ist auf dem Spaziergang begegnet / passiert? (Mehrfachauswahl)</label>
+            <div class="chip-group" id="walk-stimuli-chips">
+              <div class="chip-toggle" data-val="Anderer Hund" onclick="this.classList.toggle('selected')">🐕 Anderer Hund</div>
+              <div class="chip-toggle" data-val="Wild" onclick="this.classList.toggle('selected')">🦌 Wild</div>
+              <div class="chip-toggle" data-val="Vögel" onclick="this.classList.toggle('selected')">🐦 Vögel</div>
+              <div class="chip-toggle" data-val="Jogger / Radfahrer" onclick="this.classList.toggle('selected')">🚴 Jogger / Rad</div>
+              <div class="chip-toggle" data-val="Autos / Verkehr" onclick="this.classList.toggle('selected')">🚗 Autos / Verkehr</div>
+              <div class="chip-toggle" data-val="Sonstige Fremdreize" onclick="this.classList.toggle('selected')">⚡ Sonstige Fremdreize</div>
+              <div class="chip-toggle" data-val="Spiel / Tertiärer Verstärker" onclick="this.classList.toggle('selected')">🎾 Spiel / Tertiärer Verstärker</div>
+            </div>
+          </div>
+
+          <div style="margin-top:12px;">
+            <label class="muted">Wie gut hat er sich grundsätzlich zurückorientiert? (1–10)</label>
+            <div class="mini-scale" id="scale-walk-reorient"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. LEISTUNGSZENTRUM -->
+      <div class="day-section">
+        <div class="day-section-header" onclick="toggleDaySection('lz')">
+          <div style="display:flex; align-items:center; gap:8px;">
+            <input type="checkbox" id="chk-lz" style="width:18px; height:18px; accent-color:var(--forest);" onclick="event.stopPropagation(); toggleSectionBody('lz', this.checked)" />
+            <h3>🎯 Leistungszentrum Zuhause trainiert</h3>
+          </div>
+          <span class="muted">Übungen ankreuzen & bewerten</span>
+        </div>
+        <div id="body-lz" class="hidden" style="margin-top:12px; padding-top:12px; border-top:1px solid var(--border);">
+          <div id="today-skills-lz"></div>
+        </div>
+      </div>
+
+      <!-- 3. HUNDEPLATZ -->
+      <div class="day-section">
+        <div class="day-section-header" onclick="toggleDaySection('hp')">
+          <div style="display:flex; align-items:center; gap:8px;">
+            <input type="checkbox" id="chk-hp" style="width:18px; height:18px; accent-color:var(--forest);" onclick="event.stopPropagation(); toggleSectionBody('hp', this.checked)" />
+            <h3>🏅 Auf dem Hundeplatz gewesen</h3>
+          </div>
+          <span class="muted">BH-Übungen ankreuzen & bewerten</span>
+        </div>
+        <div id="body-hp" class="hidden" style="margin-top:12px; padding-top:12px; border-top:1px solid var(--border);">
+          <div id="today-skills-hp"></div>
+        </div>
+      </div>
+
+      <!-- 4. ERZIEHUNG -->
+      <div class="day-section">
+        <div class="day-section-header" onclick="toggleDaySection('erz')">
+          <div style="display:flex; align-items:center; gap:8px;">
+            <input type="checkbox" id="chk-erz" style="width:18px; height:18px; accent-color:var(--forest);" onclick="event.stopPropagation(); toggleSectionBody('erz', this.checked)" />
+            <h3>🏠 Erziehung / Alltag geübt</h3>
+          </div>
+          <span class="muted">Box, Tür, Auto...</span>
+        </div>
+        <div id="body-erz" class="hidden" style="margin-top:12px; padding-top:12px; border-top:1px solid var(--border);">
+          <div id="today-skills-erz"></div>
+        </div>
+      </div>
+
+      <div style="margin-top:10px;">
+        <label class="muted">Kurze Notiz zum Tag (optional)</label>
+        <textarea id="day-note" placeholder="Besonderheiten, Stimmung, Wetter, Distanz bei Hundebegegnungen..."></textarea>
+      </div>
+
+      <div style="display:flex; gap:8px; margin-top:12px;">
+        <button class="btn btn-forest" style="flex:1;" onclick="saveDayEntry()">✓ Tag speichern & Mittelwerte aktualisieren</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="flex-between" style="margin-bottom:10px;">
+        <h2>📓 Alle gepflegten Tage</h2>
+        <button class="btn btn-sm btn-outline" onclick="exportBackup()">💾 Backup</button>
+      </div>
+      <div id="all-days-list"></div>
+    </div>
+  </section>
+
+  <!-- ANSICHT 3: BEREICHE & 1–10 VERGLEICH -->
+  <section id="view-detail" class="hidden">
+    <div class="block-switcher" id="block-switcher"></div>
+    <div class="card" id="active-block-header"></div>
+    <div class="card" style="padding:11px 14px; background:var(--forest-soft); border-color:#c6d8cc;">
+      <span style="font-size:0.8rem; color:var(--forest-dark);">
+        <strong>Vergleich:</strong> Tippe auf <strong>1–10</strong> für deine <em>Selbsteinschätzung</em>. Daneben erscheint automatisch das <strong>Tages-Mittel</strong> aus deinen gepflegten Tagen.
+      </span>
+    </div>
+    <div id="block-skills-list"></div>
+    <div style="text-align:center; margin-top:10px;">
+      <button class="btn btn-outline btn-sm" onclick="openNewSkillModal()">+ Eigene Übung in diesem Bereich ergänzen</button>
+    </div>
+  </section>
+</div>
+
+<!-- MODAL: NEUE ÜBUNG -->
+<div id="skill-modal" class="modal-backdrop">
+  <div class="modal-sheet">
+    <div class="flex-between">
+      <h2>➕ Übung ergänzen</h2>
+      <button class="btn btn-sm btn-outline" onclick="closeNewSkillModal()">✕</button>
+    </div>
+    <div style="display:flex; flex-direction:column; gap:10px; margin-top:10px;">
+      <input type="text" id="new-skill-name" placeholder="Name der Übung" />
+      <select id="new-skill-sub" class="hidden">
+        <option value="BH Platz – Unterordnung">Hundeplatz – BH Unterordnung</option>
+        <option value="BH Straßenteil (Verkehr)">Hundeplatz – BH Straßenteil</option>
+      </select>
+      <input type="text" id="new-skill-note" placeholder="Kurzer Hinweis (Marker, Ziel, Details...)" />
+      <label class="muted">Deine aktuelle Selbsteinschätzung (1–10):</label>
+      <select id="new-skill-score">
+        <option value="1">1 / 10 – Ganz am Anfang</option>
+        <option value="3">3 / 10 – Erste Ansätze</option>
+        <option value="5" selected>5 / 10 – Klappt ohne große Ablenkung</option>
+        <option value="7">7 / 10 – Schon recht sicher</option>
+        <option value="9">9 / 10 – Sehr zuverlässig</option>
+      </select>
+      <button class="btn btn-forest" onclick="saveNewSkill()">Hinzufügen</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: CLOUD & BACKUP -->
+<div id="cloud-modal" class="modal-backdrop">
+  <div class="modal-sheet">
+    <div class="flex-between">
+      <h2>☁️ Cloud-Sync & Backup</h2>
+      <button class="btn btn-sm btn-outline" onclick="closeCloudModal()">✕</button>
+    </div>
+    <p class="muted" style="margin-top:6px;">Sichere deine Daten als JSON-Datei oder verbinde die App mit einer Google Tabelle (Apps Script Web-App-URL).</p>
+
+    <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:10px;">
+      <button class="btn btn-sm btn-outline" onclick="exportBackup()">💾 JSON exportieren</button>
+      <label class="btn btn-sm btn-outline" style="cursor:pointer;">
+        📂 JSON importieren
+        <input type="file" accept=".json,application/json" style="display:none;" onchange="importBackupFile(event)" />
+      </label>
+    </div>
+
+    <div style="margin-top:14px; padding-top:12px; border-top:1px solid var(--border);">
+      <label class="muted"><strong>Google Apps Script Web-App-URL</strong> (optional)</label>
+      <input type="text" id="sheet-url-input" placeholder="https://script.google.com/macros/s/.../exec" style="margin-top:6px;" />
+      <div style="display:flex; gap:8px; margin-top:8px;">
+        <button class="btn btn-sm btn-forest" onclick="saveSheetUrlAndSync()">Speichern & in Tabelle sichern</button>
+        <button class="btn btn-sm btn-outline" onclick="loadFromSheet()">Aus Tabelle laden</button>
+      </div>
+    </div>
+
+    <details style="margin-top:14px;">
+      <summary class="muted" style="cursor:pointer; font-weight:700;">Apps-Script-Code für deine Google Tabelle anzeigen</summary>
+      <pre id="apps-script-code">function doPost(e) {
+  var sheet = SpreadsheetApp.getActiveSpreadsheet().getSheetByName('YumaState') || SpreadsheetApp.getActiveSpreadsheet().insertSheet('YumaState');
+  sheet.getRange('A1').setValue(e.postData.contents);
+  sheet.getRange('A2').setValue(new Date().toISOString());
+  return ContentService.createTextOutput(JSON.stringify({ ok: true })).setMimeType(ContentService.MimeType.JSON);
+}
+function doGet(e) {
+  var sheet = SpreadsheetApp.getActiveSpreadsheet().getSheetByName('YumaState');
+  var raw = sheet ? sheet.getRange('A1').getValue() : '';
+  return ContentService.createTextOutput(raw || '{}').setMimeType(ContentService.MimeType.JSON);
+}</pre>
+    </details>
+  </div>
+</div>
+
+<script>
+  const STORAGE_KEY = 'yuma_training_v4_daily';
+
+  const BLOCK_META = [
+    { id: 'erziehung', title: 'Erziehung', icon: '🏠', subtitle: 'Alltag, Box, Tür, Auto & Geschirr/Halsband' },
+    { id: 'begegnung', title: 'Hundebegegnung', icon: '🐕', subtitle: 'Rückorientierung, Reize, Spaziergang & Spiel' },
+    { id: 'hundeplatz', title: 'Hundeplatz', icon: '🏅', subtitle: 'BH-Übungen Platz & BH-Straßenteil einzeln' },
+    { id: 'leistungszentrum', title: 'Leistungszentrum', icon: '🎯', subtitle: 'Zuhause: Podest, Oho (Handtarget) & Technik' }
+  ];
+
+  const DEFAULT_SKILLS = [
+    { id: 'erz1', block: 'erziehung', sub: '', name: '„Räum dich auf“ (Ruhe in mobiler Box)', selfScore: 8, note: 'Verschwindet ruhig in der mobilen Transportbox und fährt runter.' },
+    { id: 'erz2', block: 'erziehung', sub: '', name: 'Tür-Ritual (Zurücknehmen vor Rausgehen)', selfScore: 8, note: 'Kein Rausstürmen bei offener Tür – auch wenn Husky Guschi dabei ist.' },
+    { id: 'erz3', block: 'erziehung', sub: '', name: 'Langsam & ruhig aus dem Auto aussteigen', selfScore: 7, note: 'Wartet ruhig auf Freigabe statt herauszuschießen.' },
+    { id: 'erz4', block: 'erziehung', sub: '', name: 'Wechsel zwischen Geschirr und Halsband', selfScore: 6, note: 'Ruhiges Umziehen und sauberes Laufen an beiden Führungsarten.' },
+
+    { id: 'beg1', block: 'begegnung', sub: '', walkMetric: 'reorient', name: 'Rückorientierung bei Fremdreizen (gesamt)', selfScore: 6, note: 'Umorientierung zu dir bei Hunden, Wild, Vögeln & Außenreizen.' },
+    { id: 'beg2', block: 'begegnung', sub: '', walkMetric: 'obedience', name: 'Ansprechbarkeit & Gehorsam auf Spaziergängen', selfScore: 7, note: 'Wie zuverlässig Yuma draußen auf Signale reagiert.' },
+    { id: 'beg3', block: 'begegnung', sub: '', name: 'Tertiärer Verstärker & Spiel unter Ablenkung', selfScore: 7, note: 'Aufbau und Wirkung des tertiären Verstärkers als Brücke.' },
+    { id: 'beg4', block: 'begegnung', sub: '', name: 'Fremdhunde bei engem / mittlerem Abstand', selfScore: 3, note: 'Hauptbaustelle – Distanz kleinschrittig verringern.' },
+
+    { id: 'hp_p1', block: 'hundeplatz', sub: 'BH Platz – Unterordnung', name: 'Fußlaufen mit Leine (eng & aufmerksam)', selfScore: 5, note: 'Nähe am linken Bein halten, kein Vorprellen oder Nachhängen.' },
+    { id: 'hp_p2', block: 'hundeplatz', sub: 'BH Platz – Unterordnung', name: 'Freifolge (Fußlaufen ohne Leine)', selfScore: 5, note: 'Gleiche enge Position und Konzentration wie an der Leine.' },
+    { id: 'hp_p3', block: 'hundeplatz', sub: 'BH Platz – Unterordnung', name: 'Tempowechsel: Schnelles & langsames Fußlaufen', selfScore: 5, note: 'Sauberes Mitgehen bei Laufschritt und langsamem Schritt.' },
+    { id: 'hp_p4', block: 'hundeplatz', sub: 'BH Platz – Unterordnung', name: 'Personengruppe (Durchgehen & Anhalten)', selfScore: 5, note: 'Ruhiges, enges Durchgehen und Sitzen in der Gruppe.' },
+    { id: 'hp_p5', block: 'hundeplatz', sub: 'BH Platz – Unterordnung', name: 'Sitz & Platz aus der Bewegung', selfScore: 7, note: 'Schnelle Ausführung aus dem Fußlaufen.' },
+    { id: 'hp_p6', block: 'hundeplatz', sub: 'BH Platz – Unterordnung', name: 'Abrufen (Herankommen in Vorsitz & Grundstellung)', selfScore: 7, note: 'Freudiges, schnelles Herankommen mit geradem Abschluss.' },
+    { id: 'hp_p7', block: 'hundeplatz', sub: 'BH Platz – Unterordnung', name: 'Ablage auf dem Platz unter Ablenkung', selfScore: 5, note: 'Ruhiges Liegenbleiben, während der zweite Hund läuft.' },
+    { id: 'hp_p8', block: 'hundeplatz', sub: 'BH Platz – Unterordnung', name: 'Hürde (Sprungtechnik)', selfScore: 7, note: 'Klappt auf niedriger Höhe gut – Höhe schrittweise steigern.' },
+
+    { id: 'hp_s1', block: 'hundeplatz', sub: 'BH Straßenteil (Verkehr)', name: 'Straßenteil: Begegnung mit Personen / Joggern', selfScore: 7, note: 'Neutrales Vorbeigehen ohne Anspringen oder Fixieren.' },
+    { id: 'hp_s2', block: 'hundeplatz', sub: 'BH Straßenteil (Verkehr)', name: 'Straßenteil: Autos & vorbeifahrender Verkehr', selfScore: 8, note: 'Souveränes Verhalten bei nahen Fahrzeugen.' },
+    { id: 'hp_s3', block: 'hundeplatz', sub: 'BH Straßenteil (Verkehr)', name: 'Straßenteil: Radfahrer (auch klingelnd)', selfScore: 6, note: 'Kein Hinterhergehen oder Erschrecken bei schnellen Rädern.' },
+    { id: 'hp_s4', block: 'hundeplatz', sub: 'BH Straßenteil (Verkehr)', name: 'Straßenteil: Kurzzeitiges Anbinden / Ablage', selfScore: 6, note: 'Ruhiges Warten allein, während Vorbeigehende passieren.' },
+    { id: 'hp_s5', block: 'hundeplatz', sub: 'BH Straßenteil (Verkehr)', name: 'Straßenteil: Begegnung mit anderen Hunden', selfScore: 4, note: 'Ruhiges Passieren an lockerer Leine im Verkehrsteil.' },
+
+    { id: 'lz1', block: 'leistungszentrum', sub: '', name: '„Oho“ / „Uhu“ (Handtarget – Nase klebt an Hand)', selfScore: 8, note: 'Ideales Werkzeug für enge Fußposition und saubere Winkel.' },
+    { id: 'lz2', block: 'leistungszentrum', sub: '', name: '„Touch“ (Vorderpfoten aufs Podest)', selfScore: 9, note: 'Klappt super zuverlässig, sobald etwas auf dem Boden liegt.' },
+    { id: 'lz3', block: 'leistungszentrum', sub: '', name: 'Elefantentrick (Hinterhand-Koordination)', selfScore: 6, note: 'Aktives Eindrehen der Hinterhand für enge Grundstellung.' },
+    { id: 'lz4', block: 'leistungszentrum', sub: '', name: 'Positionswechsel (Sitz / Platz / Steh – feste Hinterhand)', selfScore: 7, note: 'Saubere Technik ohne nach vorne zu wandern (Obedience).' },
+    { id: 'lz5', block: 'leistungszentrum', sub: '', name: 'Apportel-Shaping (ruhiges Halten)', selfScore: 5, note: 'Kleinschrittiges Shaping für Obedience & IGP.' },
+    { id: 'lz6', block: 'leistungszentrum', sub: '', name: 'Rückwärts aufs Podest steigen', selfScore: 2, note: 'Aktuelle Baustelle im Leistungszentrum – Hinterpfoten-Bewusstsein.' }
+  ];
+
+  const DEFAULT_STATE = {
+    bhDate: '2027-04-15',
+    activeBlockId: 'hundeplatz',
+    sheetUrl: '',
+    skills: DEFAULT_SKILLS,
+    dayLogs: {}
+  };
+
+  let state = loadState();
+
+  function loadState() {
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('juma_training_v3_daily');
+      if (saved) return Object.assign(JSON.parse(JSON.stringify(DEFAULT_STATE)), JSON.parse(saved));
+    } catch (e) {}
+    return JSON.parse(JSON.stringify(DEFAULT_STATE));
+  }
+
+  function saveState() {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+    renderAll();
+  }
+
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 3200);
+  }
+
+  function switchView(viewName) {
+    ['overview', 'today', 'detail'].forEach(v => {
+      document.getElementById('view-' + v).classList.toggle('hidden', v !== viewName);
+    });
+    document.querySelectorAll('[data-view]').forEach(btn => {
+      btn.classList.toggle('active', btn.getAttribute('data-view') === viewName);
+    });
+    if (viewName === 'today') {
+      const picker = document.getElementById('log-date-picker');
+      if (!picker.value) picker.value = new Date().toISOString().slice(0, 10);
+      loadDayIntoForm(picker.value);
+    }
+  }
+
+  function openBlockDetail(blockId) {
+    state.activeBlockId = blockId;
+    saveState();
+    switchView('detail');
+  }
+
+  function getSkillDailyAverage(skill) {
+    const values = [];
+    Object.values(state.dayLogs).forEach(day => {
+      if (day.skillRatings && typeof day.skillRatings[skill.id] === 'number') {
+        values.push(day.skillRatings[skill.id]);
+      }
+      if (skill.walkMetric && day.walk && day.walk.done) {
+        const val = day.walk[skill.walkMetric];
+        if (typeof val === 'number' && val > 0) values.push(val);
+      }
+      if (skill.id === 'erz4' && day.walk && day.walk.done && typeof day.walk.gear === 'number' && day.walk.gear > 0) {
+        values.push(day.walk.gear);
+      }
+    });
+    if (!values.length) return null;
+    const sum = values.reduce((a, b) => a + b, 0);
+    return { avg: (sum / values.length).toFixed(1), count: values.length };
+  }
+
+  function calcBlockPercent(blockId) {
+    const list = state.skills.filter(s => s.block === blockId);
+    if (!list.length) return 0;
+    const sum = list.reduce((acc, s) => acc + s.selfScore, 0);
+    return Math.round((sum / (list.length * 10)) * 100);
+  }
+
+  function setSkillSelfScore(skillId, score) {
+    const sk = state.skills.find(s => s.id === skillId);
+    if (!sk) return;
+    sk.selfScore = score;
+    saveState();
+    showToast(`🌿 Selbsteinschätzung: ${score}/10`);
+  }
+
+  let tempWalkScores = { overall: 0, obedience: 0, reorient: 0, gear: 0 };
+  let tempSkillRatings = {};
+
+  function buildMiniScale(containerId, currentVal, onSelectFnName) {
+    const el = document.getElementById(containerId);
+    let html = '';
+    for (let i = 1; i <= 10; i++) {
+      html += `<button type="button" class="${i === currentVal ? 'active' : ''}" onclick="${onSelectFnName}(${i})">${i}</button>`;
+    }
+    el.innerHTML = html;
+  }
+
+  function setWalkScore(key, val) {
+    tempWalkScores[key] = val;
+    renderWalkScales();
+  }
+
+  function renderWalkScales() {
+    buildMiniScale('scale-walk-overall', tempWalkScores.overall, "setWalkScore.bind(null,'overall')");
+    buildMiniScale('scale-walk-obedience', tempWalkScores.obedience, "setWalkScore.bind(null,'obedience')");
+    buildMiniScale('scale-walk-reorient', tempWalkScores.reorient, "setWalkScore.bind(null,'reorient')");
+    buildMiniScale('scale-walk-gear', tempWalkScores.gear, "setWalkScore.bind(null,'gear')");
+  }
+
+  function toggleSectionBody(sec, isChecked) {
+    document.getElementById('body-' + sec).classList.toggle('hidden', !isChecked);
+  }
+
+  function toggleDaySection(sec) {
+    const chk = document.getElementById('chk-' + sec);
+    chk.checked = !chk.checked;
+    toggleSectionBody(sec, chk.checked);
+  }
+
+  function toggleTodaySkill(skillId, checked) {
+    if (checked) {
+      const sk = state.skills.find(s => s.id === skillId);
+      tempSkillRatings[skillId] = sk ? sk.selfScore : 5;
+    } else {
+      delete tempSkillRatings[skillId];
+    }
+    renderTodaySkillLists();
+  }
+
+  function setTodaySkillScore(skillId, score) {
+    tempSkillRatings[skillId] = score;
+    renderTodaySkillLists();
+  }
+
+  function renderTodaySkillLists() {
+    const mapping = [
+      { block: 'leistungszentrum', container: 'today-skills-lz' },
+      { block: 'hundeplatz', container: 'today-skills-hp' },
+      { block: 'erziehung', container: 'today-skills-erz' }
+    ];
+
+    mapping.forEach(m => {
+      const skills = state.skills.filter(s => s.block === m.block);
+      document.getElementById(m.container).innerHTML = skills.map(sk => {
+        const isChecked = typeof tempSkillRatings[sk.id] === 'number';
+        const currentScore = isChecked ? tempSkillRatings[sk.id] : 0;
+        let btns = '';
+        if (isChecked) {
+          for (let i = 1; i <= 10; i++) {
+            btns += `<button type="button" class="${i === currentScore ? 'active' : ''}" onclick="setTodaySkillScore('${sk.id}', ${i})">${i}</button>`;
+          }
+        }
+        return `
+          <div class="practiced-item ${isChecked ? 'checked' : ''}">
+            <label style="display:flex; align-items:center; gap:9px; cursor:pointer; font-weight:600; font-size:0.86rem;">
+              <input type="checkbox" ${isChecked ? 'checked' : ''} style="width:17px; height:17px; accent-color:var(--forest);" onchange="toggleTodaySkill('${sk.id}', this.checked)" />
+              <span>${sk.name}</span>
+              ${sk.sub ? `<span class="badge" style="margin-left:auto;">${sk.sub.includes('Straßenteil') ? 'Straße' : 'Platz'}</span>` : ''}
+            </label>
+            ${isChecked ? `
+              <div style="margin-top:7px;">
+                <span class="muted" style="font-size:0.74rem;">Heute geklappt: (${currentScore}/10)</span>
+                <div class="mini-scale">${btns}</div>
+              </div>
+            ` : ''}
+          </div>
+        `;
+      }).join('');
+    });
+  }
+
+  function loadDayIntoForm(dateStr) {
+    const existing = state.dayLogs[dateStr];
+    ['walk', 'lz', 'hp', 'erz'].forEach(sec => {
+      document.getElementById('chk-' + sec).checked = false;
+      toggleSectionBody(sec, false);
+    });
+    document.getElementById('walk-duration').value = '';
+    document.getElementById('day-note').value = '';
+    document.querySelectorAll('#walk-stimuli-chips .chip-toggle').forEach(c => c.classList.remove('selected'));
+    tempWalkScores = { overall: 0, obedience: 0, reorient: 0, gear: 0 };
+    tempSkillRatings = {};
+
+    if (existing) {
+      if (existing.walk && existing.walk.done) {
+        document.getElementById('chk-walk').checked = true;
+        toggleSectionBody('walk', true);
+        document.getElementById('walk-duration').value = existing.walk.duration || '';
+        tempWalkScores = {
+          overall: existing.walk.overall || 0,
+          obedience: existing.walk.obedience || 0,
+          reorient: existing.walk.reorient || 0,
+          gear: existing.walk.gear || 0
+        };
+        const stim = existing.walk.stimuli || [];
+        document.querySelectorAll('#walk-stimuli-chips .chip-toggle').forEach(c => {
+          if (stim.includes(c.getAttribute('data-val'))) c.classList.add('selected');
+        });
+      }
+      if (existing.lzDone) { document.getElementById('chk-lz').checked = true; toggleSectionBody('lz', true); }
+      if (existing.hpDone) { document.getElementById('chk-hp').checked = true; toggleSectionBody('hp', true); }
+      if (existing.erzDone) { document.getElementById('chk-erz').checked = true; toggleSectionBody('erz', true); }
+      if (existing.skillRatings) tempSkillRatings = { ...existing.skillRatings };
+      document.getElementById('day-note').value = existing.note || '';
+    }
+
+    renderWalkScales();
+    renderTodaySkillLists();
+  }
+
+  function saveDayEntry() {
+    const dateStr = document.getElementById('log-date-picker').value || new Date().toISOString().slice(0, 10);
+    const walkDone = document.getElementById('chk-walk').checked;
+    const stimuli = Array.from(document.querySelectorAll('#walk-stimuli-chips .chip-toggle.selected')).map(c => c.getAttribute('data-val'));
+
+    state.dayLogs[dateStr] = {
+      date: dateStr,
+      walk: {
+        done: walkDone,
+        duration: parseInt(document.getElementById('walk-duration').value, 10) || 0,
+        overall: tempWalkScores.overall,
+        obedience: tempWalkScores.obedience,
+        reorient: tempWalkScores.reorient,
+        gear: tempWalkScores.gear,
+        stimuli
+      },
+      lzDone: document.getElementById('chk-lz').checked,
+      hpDone: document.getElementById('chk-hp').checked,
+      erzDone: document.getElementById('chk-erz').checked,
+      skillRatings: { ...tempSkillRatings },
+      note: document.getElementById('day-note').value.trim()
+    };
+
+    saveState();
+    showToast(`✓ Tag (${formatDateDE(dateStr)}) gespeichert`);
+  }
+
+  function formatDateDE(isoDate) {
+    if (!isoDate) return '';
+    const parts = isoDate.split('-');
+    return parts.length === 3 ? `${parts[2]}.${parts[1]}.${parts[0]}` : isoDate;
+  }
+
+  function openNewSkillModal() {
+    document.getElementById('new-skill-sub').classList.toggle('hidden', state.activeBlockId !== 'hundeplatz');
+    document.getElementById('skill-modal').classList.add('open');
+  }
+  function closeNewSkillModal() { document.getElementById('skill-modal').classList.remove('open'); }
+
+  function saveNewSkill() {
+    const name = document.getElementById('new-skill-name').value.trim();
+    if (!name) return showToast('Bitte einen Namen eingeben');
+    const sub = state.activeBlockId === 'hundeplatz' ? document.getElementById('new-skill-sub').value : '';
+    const note = document.getElementById('new-skill-note').value.trim() || 'Eigene Übung für Yuma.';
+    const selfScore = parseInt(document.getElementById('new-skill-score').value, 10) || 5;
+
+    state.skills.push({ id: 'sk_' + Date.now(), block: state.activeBlockId, sub, name, selfScore, note });
+    document.getElementById('new-skill-name').value = '';
+    document.getElementById('new-skill-note').value = '';
+    closeNewSkillModal();
+    saveState();
+    showToast('✓ Übung hinzugefügt');
+  }
+
+  function openCloudModal() {
+    document.getElementById('sheet-url-input').value = state.sheetUrl || '';
+    document.getElementById('cloud-modal').classList.add('open');
+  }
+  function closeCloudModal() { document.getElementById('cloud-modal').classList.remove('open'); }
+
+  function exportBackup() {
+    const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `yuma-training-backup-${new Date().toISOString().slice(0,10)}.json`;
+    a.click();
+    URL.revokeObjectURL(url);
+  }
+
+  function importBackupFile(event) {
+    const file = event.target.files && event.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      try {
+        const parsed = JSON.parse(reader.result);
+        if (parsed && parsed.skills) {
+          state = Object.assign(JSON.parse(JSON.stringify(DEFAULT_STATE)), parsed);
+          saveState();
+          showToast('✓ Backup wiederhergestellt');
+        }
+      } catch (e) { showToast('Ungültige Backup-Datei'); }
+    };
+    reader.readAsText(file);
+  }
+
+  async function saveSheetUrlAndSync() {
+    const url = document.getElementById('sheet-url-input').value.trim();
+    state.sheetUrl = url;
+    saveState();
+    if (!url) return showToast('URL geleert');
+    try {
+      await fetch(url, { method: 'POST', mode: 'no-cors', body: JSON.stringify(state) });
+      showToast('☁️ Daten an Google Tabelle gesendet');
+    } catch (e) { showToast('Senden fehlgeschlagen'); }
+  }
+
+  async function loadFromSheet() {
+    const url = document.getElementById('sheet-url-input').value.trim() || state.sheetUrl;
+    if (!url) return showToast('Bitte zuerst Web-App-URL eintragen');
+    try {
+      const res = await fetch(url);
+      const data = await res.json();
+      if (data && data.skills) {
+        data.sheetUrl = url;
+        state = Object.assign(JSON.parse(JSON.stringify(DEFAULT_STATE)), data);
+        saveState();
+        showToast('☁️ Aus Google Tabelle geladen');
+      }
+    } catch (e) { showToast('Laden fehlgeschlagen'); }
+  }
+
+  function calcDaysUntil(targetDateStr) {
+    const now = new Date(); now.setHours(0,0,0,0);
+    const target = new Date(targetDateStr); target.setHours(0,0,0,0);
+    return Math.round((target - now) / (1000 * 60 * 60 * 24));
+  }
+
+  function renderCountdowns() {
+    const now = new Date();
+    let bdayYear = now.getFullYear();
+    if (new Date(bdayYear, 11, 26) < new Date(now.getFullYear(), now.getMonth(), now.getDate())) bdayYear += 1;
+    const bdayDays = calcDaysUntil(`${bdayYear}-12-26`);
+    document.getElementById('bday-countdown').textContent = bdayDays === 0 ? 'Heute!' : `${bdayDays} Tage`;
+    document.getElementById('bh-date-input').value = state.bhDate;
+    const bhDays = calcDaysUntil(state.bhDate);
+    document.getElementById('bh-countdown').textContent = bhDays >= 0 ? `${bhDays} Tage` : 'Erreicht!';
+  }
+
+  function updateBhDate(val) {
+    if (!val) return;
+    state.bhDate = val;
+    saveState();
+    showToast('BH-Zieldatum aktualisiert');
+  }
+
+  function renderSkillCard(sk) {
+    const dailyStats = getSkillDailyAverage(sk);
+    let scaleButtons = '';
+    for (let i = 1; i <= 10; i++) {
+      const cls = i === sk.selfScore ? 'current' : (i < sk.selfScore ? 'filled' : '');
+      scaleButtons += `<button class="scale-btn ${cls}" onclick="setSkillSelfScore('${sk.id}', ${i})">${i}</button>`;
+    }
+    return `
+      <div class="skill-row">
+        <h3>${sk.name}</h3>
+        <p class="muted" style="margin:3px 0 0;">${sk.note}</p>
+        <div class="compare-pills">
+          <span class="pill-self">Selbsteinschätzung: ${sk.selfScore} / 10</span>
+          <span class="pill-avg">
+            ${dailyStats ? `Tages-Mittel: ${dailyStats.avg} / 10 (${dailyStats.count}x gepflegt)` : 'Tages-Mittel: noch keine Tage'}
+          </span>
+        </div>
+        <div class="scale-grid">${scaleButtons}</div>
+      </div>
+    `;
+  }
+
+  function renderDayCard(day) {
+    const practicedNames = Object.keys(day.skillRatings || {}).map(id => {
+      const sk = state.skills.find(s => s.id === id);
+      return sk ? `${sk.name} (${day.skillRatings[id]}/10)` : '';
+    }).filter(Boolean);
+
+    return `
+      <div style="border:1px solid var(--border); border-radius:12px; padding:12px; margin-bottom:9px; background:#fff; cursor:pointer;" onclick="openSpecificDay('${day.date}')">
+        <div class="flex-between" style="margin-bottom:5px;">
+          <strong style="color:var(--forest-dark); font-size:0.88rem;">📅 ${formatDateDE(day.date)}</strong>
+          <span class="muted" style="font-size:0.75rem;">Tippen zum Bearbeiten</span>
+        </div>
+        <div class="tag-row">
+          ${day.walk && day.walk.done ? `<span class="badge">🐕 Spaziergang ${day.walk.duration ? day.walk.duration + ' Min' : ''} ${day.walk.overall ? '• Gesamt ' + day.walk.overall + '/10' : ''} ${day.walk.reorient ? '• Rückorient. ' + day.walk.reorient + '/10' : ''}</span>` : ''}
+          ${day.lzDone ? `<span class="badge">🎯 Leistungszentrum</span>` : ''}
+          ${day.hpDone ? `<span class="badge">🏅 Hundeplatz</span>` : ''}
+          ${day.erzDone ? `<span class="badge">🏠 Erziehung</span>` : ''}
+        </div>
+        ${(day.walk && day.walk.stimuli && day.walk.stimuli.length) ? `<div class="muted" style="font-size:0.78rem; margin-top:5px;">Begegnungen/Reize: ${day.walk.stimuli.join(', ')}</div>` : ''}
+        ${practicedNames.length ? `<div class="muted" style="font-size:0.78rem; margin-top:4px;">Geübt: ${practicedNames.join(' • ')}</div>` : ''}
+        ${day.note ? `<div style="font-size:0.83rem; margin-top:5px; color:var(--text);">„${day.note}“</div>` : ''}
+      </div>
+    `;
+  }
+
+  function openSpecificDay(dateStr) {
+    switchView('today');
+    document.getElementById('log-date-picker').value = dateStr;
+    loadDayIntoForm(dateStr);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function renderAll() {
+    renderCountdowns();
+
+    document.getElementById('four-blocks-grid').innerHTML = BLOCK_META.map(b => {
+      const pct = calcBlockPercent(b.id);
+      const count = state.skills.filter(s => s.block === b.id).length;
+      return `
+        <div class="block-card" onclick="openBlockDetail('${b.id}')">
+          <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px; margin-bottom:8px;">
+            <div style="display:flex; align-items:center; gap:10px;">
+              <div class="block-icon">${b.icon}</div>
+              <div>
+                <h3>${b.title}</h3>
+                <div class="muted" style="font-size:0.76rem;">${b.subtitle}</div>
+              </div>
+            </div>
+            <div class="block-pct">${pct}%</div>
+          </div>
+          <div>
+            <div class="progress-wrap"><div class="progress-fill" style="width:${pct}%"></div></div>
+            <div class="flex-between" style="margin-top:4px;">
+              <span class="muted" style="font-size:0.74rem;">${count} Punkte</span>
+              <span style="font-size:0.76rem; font-weight:700; color:var(--forest);">Öffnen →</span>
+            </div>
+          </div>
+        </div>
+      `;
+    }).join('');
+
+    const activeMeta = BLOCK_META.find(b => b.id === state.activeBlockId) || BLOCK_META[0];
+    const activePct = calcBlockPercent(activeMeta.id);
+
+    document.getElementById('block-switcher').innerHTML = BLOCK_META.map(b => `
+      <button class="block-pill ${b.id === activeMeta.id ? 'active' : ''}" onclick="openBlockDetail('${b.id}')">
+        ${b.icon} ${b.title} (${calcBlockPercent(b.id)}%)
+      </button>
+    `).join('');
+
+    document.getElementById('active-block-header').innerHTML = `
+      <div class="flex-between">
+        <div>
+          <span class="badge">${activeMeta.icon} Bereich</span>
+          <h2 style="margin-top:6px;">${activeMeta.title}</h2>
+          <p class="muted" style="margin:2px 0 0;">${activeMeta.subtitle}</p>
+        </div>
+        <div style="text-align:right;">
+          <div style="font-size:1.5rem; font-weight:800; color:var(--forest);">${activePct}%</div>
+          <span class="muted" style="font-size:0.74rem;">Gesamtstand</span>
+        </div>
+      </div>
+      <div class="progress-wrap" style="margin-top:10px;"><div class="progress-fill" style="width:${activePct}%"></div></div>
+    `;
+
+    const blockSkills = state.skills.filter(s => s.block === activeMeta.id);
+    const listContainer = document.getElementById('block-skills-list');
+
+    if (activeMeta.id === 'hundeplatz') {
+      const platzSkills = blockSkills.filter(s => !s.sub || !s.sub.includes('Straßenteil'));
+      const strasseSkills = blockSkills.filter(s => s.sub && s.sub.includes('Straßenteil'));
+      listContainer.innerHTML = `
+        <div class="sub-group-title">🏅 BH Platz – Einzelne Unterordnungsübungen</div>
+        ${platzSkills.map(renderSkillCard).join('')}
+        <div class="sub-group-title">🚦 BH Straßenteil – Einzelne Verkehrssituationen</div>
+        ${strasseSkills.map(renderSkillCard).join('')}
+      `;
+    } else {
+      listContainer.innerHTML = blockSkills.map(renderSkillCard).join('');
+    }
+
+    const sortedDays = Object.values(state.dayLogs).sort((a, b) => b.date.localeCompare(a.date));
+    document.getElementById('recent-days-list').innerHTML = sortedDays.slice(0, 3).map(renderDayCard).join('') ||
+      '<p class="muted">Noch kein Tag eingetragen – tippe oben rechts auf „📅 Tag abhaken“.</p>';
+    document.getElementById('all-days-list').innerHTML = sortedDays.map(renderDayCard).join('') ||
+      '<p class="muted">Noch keine Tage gespeichert.</p>';
+  }
+
+  document.getElementById('log-date-picker').value = new Date().toISOString().slice(0, 10);
+  renderWalkScales();
+  renderTodaySkillLists();
+  renderAll();
+</script>
+</body>
+</html>
